@@ -305,9 +305,6 @@ The `dist/` directory contains four minified artifacts:
 | `dist/dtrpicker.iife.js` | IIFE | `<script>` / CDN (global `dtrPicker`) |
 | `dist/dtrpicker.d.ts` | TypeScript | type declarations |
 
-The runtime version is injected from `package.json` at build time, so the version label
-always matches the published version.
-
 ---
 
 ## Local Demo

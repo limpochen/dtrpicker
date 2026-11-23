@@ -298,8 +298,6 @@ npm run build
 | `dist/dtrpicker.iife.js` | IIFE | `<script>` / CDN（全局 `dtrPicker`） |
 | `dist/dtrpicker.d.ts` | TypeScript | 类型声明 |
 
-运行时版本号在构建时从 `package.json` 注入，版本角标始终与发布版本一致。
-
 ---
 
 ## 本地演示

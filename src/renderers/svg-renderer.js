@@ -353,14 +353,6 @@ class SvgRenderer {
     this.panel.appendChild(this.svg);
     this.container.appendChild(this.panel);
 
-    // Version label (visibility controlled by DIM.SHOW_VERSION)
-    if (DIM.SHOW_VERSION) {
-      const verEl = document.createElement('div');
-      verEl.textContent = DIM.VERSION;
-      verEl.style.cssText = 'position:absolute;bottom:2px;left:4px;font-size:9px;color:#aaa;pointer-events:none;user-select:none;';
-      this.container.appendChild(verEl);
-    }
-
     document.body.appendChild(this.container);
 
     // Sync renderer properties to the main instance (Cell subclasses access them via this.picker.xxx)

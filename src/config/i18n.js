@@ -6,7 +6,6 @@
  * Automatically falls back to English (en-US) when no match is found.
  *
  * @file       Internationalization locale pack
- * @version    2.2.0
  * @license    MIT
  */
 

@@ -13,8 +13,7 @@ const pkg = require(path.join(root, 'package.json'));
  * - target: es2020 keeps optional chaining / nullish coalescing but drops newer
  *   syntax for wider browser support.
  * - minify: production bundle.
- * - define: injects the runtime version (consumed by src/config/version.js)
- *   and NODE_ENV.
+ * - define: injects NODE_ENV.
  */
 const COMMON = {
   entryPoints: [jsEntry],
@@ -26,7 +25,6 @@ const COMMON = {
   legalComments: 'none',
   define: {
     'process.env.NODE_ENV': '"production"',
-    __DTRPICKER_VERSION__: JSON.stringify(pkg.version),
   },
 };
 

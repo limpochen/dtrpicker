@@ -4,7 +4,6 @@
  * A pure color computation utility set with no DOM dependencies.
  *
  * @file       Color utility functions
- * @version    2.2.0
  * @license    MIT
  */
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.2.3] - 2026-11-23
+
+### Changed
+
+- The version text in the bottom-left corner of the picker has been removed.
+
+### Maintenance
+
+- Unified the project version to 2.2.3.
+
 ## [2.2.2] - 2026-08-24
 
 ### Changed

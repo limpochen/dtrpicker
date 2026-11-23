@@ -6,7 +6,6 @@
  * and programmatic set/clear. No DOM dependency, holds no callbacks.
  *
  * @file       Selected-value object
- * @version    2.2.0
  * @license    MIT
  */
 
