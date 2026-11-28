@@ -60,5 +60,9 @@ export const DIM = {
     SHADOW_X: 2,
     /** Shadow vertical offset (px, positive shifts down) */
     SHADOW_Y: 2,
+    /** Delay before the slide-in animation starts (ms) */
+    SHOW_DELAY: 120,
+    /** Delay before the slide-out animation starts (ms) */
+    HIDE_DELAY: 160,
   },
 };

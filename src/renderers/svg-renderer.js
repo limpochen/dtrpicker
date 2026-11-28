@@ -7,9 +7,9 @@
  * SVG implementation details.
  */
 
-import { getActiveScheme, HARDCODED } from '../config/colors.js';
+import { getActiveScheme } from '../config/colors.js';
 import { DIM } from '../config/dimensions.js';
-import { saturateColor, blendColors } from '../utils/color.js';
+import { saturateColor, blendColors, hexToRgba } from '../utils/color.js';
 import DateTime from '../utils/date.js';
 import DragController from '../services/drag-controller.js';
 
@@ -48,6 +48,12 @@ class SvgRenderer {
     this.yearGroup = null;
     /** @type {SVGGElement|null} */
     this.todayBtnGroup = null;
+    /** @type {string|null} Current today-button edge state: 'up' | 'down' | null. */
+    this._todayBtnMode = null;
+    /** @type {string|null} Edge the button was last shown from (used for the exit direction). */
+    this._todayBtnEdge = null;
+    /** @type {Animation|null} Running show/hide animation of the today button. */
+    this._todayBtnAnim = null;
     /** @type {string} */
     this.svgNS = 'http://www.w3.org/2000/svg';
 
@@ -371,6 +377,9 @@ class SvgRenderer {
 
     // Mobile adaptive scaling (CSS transform, does not affect SVG internal coordinates)
     this._applyScale();
+
+    // Initial state of the today button
+    this._updateTodayBtn();
   }
 
   // ════════════════════════════════════════════════════════════════
@@ -732,7 +741,7 @@ class SvgRenderer {
     }
 
     // Today button
-    this._drawTodayBtn();
+    this._updateTodayBtn();
 
     // Header color sync
     this._syncHeaderColors();
@@ -791,21 +800,65 @@ class SvgRenderer {
   }
 
   /**
-   * Draw the "back to today" positioning button.
+   * Update the "back to today" button.
    *
-   * The button is located at the bottom-left of the SVG and consists of a circular
-   * base + an outer ring + a center dot, visually mimicking a "bullseye" icon.
-   * Clicking it calls _goToToday() to scroll back to today's date row.
+   * The button is drawn only while today's row sits outside the visible viewport,
+   * popping up at the edge today went off: the top edge when today is above the
+   * viewport, the bottom edge when below it. Once today is visible again the
+   * button animates out and its children are removed.
    *
-   * - base  : white semi-transparent circular base, acting as the button background
-   * - ring  : hollow ring, stroked with todayBarColor
-   * - dot   : solid center dot, filled with todayBarColor
-   * - hit   : transparent click layer covering the whole button, bound to the click event
-   *
-   * All child elements of todayBtnGroup are cleared before each render for a redraw.
+   * The icon is a "bullseye": circular base + outer ring + center dot.
+   * Clicking it calls _goToToday().
    * @private
    */
-  _drawTodayBtn() {
+  _updateTodayBtn() {
+    if (!this.todayBtnGroup) return;
+
+    const viewTop = this.GAP + this.STEP_Y;
+    const rowTop = this.GAP + this._translateY;
+    let mode = null;
+    if (rowTop < viewTop) mode = 'up';
+    else if (rowTop + this.CELL_H > this.SVG_H) mode = 'down';
+    if (mode === this._todayBtnMode) return;
+    this._todayBtnMode = mode;
+
+    const group = this.todayBtnGroup;
+    if (this._todayBtnAnim) {
+      this._todayBtnAnim.cancel();
+      this._todayBtnAnim = null;
+    }
+
+    if (!mode) {
+      // Slide back out through the edge the button came from, then drop the children.
+      const sign = this._todayBtnEdge === 'up' ? -1 : 1;
+      const anim = group.animate([
+        { transform: 'translateY(0px) scale(1)', opacity: 1 },
+        { transform: 'translateY(' + (sign * 26) + 'px) scale(0.85)', opacity: 0 },
+      ], {
+        duration: 200,
+        delay: DIM.TODAY_BTN.HIDE_DELAY,
+        easing: 'ease-in',
+        fill: 'both',
+      });
+      this._todayBtnAnim = anim;
+      const self = this;
+      anim.onfinish = function () {
+        if (self._todayBtnMode !== null) return;
+        while (group.firstChild) group.removeChild(group.firstChild);
+      };
+      return;
+    }
+
+    this._todayBtnEdge = mode;
+    this._renderTodayBtn(mode);
+  }
+
+  /**
+   * Draw the button at the given edge and play the pop-in animation.
+   * @param {string} mode - 'up' | 'down'
+   * @private
+   */
+  _renderTodayBtn(mode) {
     // ── Clear old content and prepare for redraw ──────────────────────
     while (this.todayBtnGroup.firstChild) this.todayBtnGroup.removeChild(this.todayBtnGroup.firstChild);
 
@@ -814,32 +867,47 @@ class SvgRenderer {
       SIZE, MARGIN, RING_R, DOT_R, STROKE_W, SHADOW_X, SHADOW_Y,
     } = DIM.TODAY_BTN;
 
-    // ── Compute the button position in the SVG coordinate system (bottom-left) ──
+    // ── Position: same left margin, vertically at the edge where today left the view ──
     const bx = MARGIN;
-    const by = this.SVG_H - MARGIN - SIZE;
+    const by = mode === 'up'
+      ? this.GAP + this.STEP_Y + MARGIN
+      : this.SVG_H - MARGIN - SIZE;
     const cxIcon = bx + SIZE / 2;   // Button center X
     const cyIcon = by + SIZE / 2;   // Button center Y
 
-    // ── 1. Shadow: semi-transparent circle the same size as the base, offset right and down ──
+    // ── 1. Shadow: semi-transparent circle behind the button, offset right and down ──
     const shadow = document.createElementNS(this.svgNS, 'circle');
     shadow.setAttribute('cx', cxIcon + SHADOW_X);
     shadow.setAttribute('cy', cyIcon + SHADOW_Y);
     shadow.setAttribute('r', SIZE / 2);
-    shadow.setAttribute('fill', 'rgba(0,0,0,0.30)');         // Semi-transparent black to simulate shadow
+    shadow.setAttribute('fill', this.options.todayBtnShadow);
     this.todayBtnGroup.appendChild(shadow);
+
+    // ── Visual group: everything that sinks by 1px while the button is pressed ──
+    const visual = document.createElementNS(this.svgNS, 'g');
+    this.todayBtnGroup.appendChild(visual);
 
     // ── 2. Base: white semi-transparent circular background ────────────
     const base = document.createElementNS(this.svgNS, 'circle');
     base.setAttribute('cx', cxIcon);
     base.setAttribute('cy', cyIcon);
     base.setAttribute('r', SIZE / 2);
-    base.setAttribute('fill', HARDCODED.todayBtnFill);     // White fill
+    base.setAttribute('fill', this.options.todayBtnFill);       // Scheme-defined button background
     base.setAttribute('fill-opacity', '0.88');              // Slightly transparent so the grid shows through
-    base.setAttribute('stroke', HARDCODED.todayBtnStroke);   // Stroke uses a light gray
+    base.setAttribute('stroke', this.options.todayBtnStroke);   // Scheme-defined outline
     base.setAttribute('stroke-width', '1');
-    this.todayBtnGroup.appendChild(base);
+    visual.appendChild(base);
 
-    // ── 2. Outer ring: hollow circle ───────────────────────────────────
+    // ── 3. Hover / press feedback layer (same tint as the grid cells' hover) ──
+    const feedback = document.createElementNS(this.svgNS, 'circle');
+    feedback.setAttribute('cx', cxIcon);
+    feedback.setAttribute('cy', cyIcon);
+    feedback.setAttribute('r', SIZE / 2);
+    feedback.setAttribute('fill', 'transparent');
+    feedback.style.pointerEvents = 'none';
+    visual.appendChild(feedback);
+
+    // ── 4. Outer ring: hollow circle ───────────────────────────────────
     const ring = document.createElementNS(this.svgNS, 'circle');
     ring.setAttribute('cx', cxIcon);
     ring.setAttribute('cy', cyIcon);
@@ -847,29 +915,75 @@ class SvgRenderer {
     ring.setAttribute('fill', 'none');                       // Hollow
     ring.setAttribute('stroke', this.options.todayBarColor); // Theme color stroke
     ring.setAttribute('stroke-width', STROKE_W);
-    this.todayBtnGroup.appendChild(ring);
+    visual.appendChild(ring);
 
-    // ── 3. Center dot: solid dot ──────────────────────────────────────
+    // ── 5. Center dot: solid dot ──────────────────────────────────────
     const dot = document.createElementNS(this.svgNS, 'circle');
     dot.setAttribute('cx', cxIcon);
     dot.setAttribute('cy', cyIcon);
     dot.setAttribute('r', DOT_R);
     dot.setAttribute('fill', this.options.todayBarColor);   // Theme color fill
-    this.todayBtnGroup.appendChild(dot);
+    visual.appendChild(dot);
 
-    // ── 4. Transparent hit layer: covers the whole button and receives clicks ──
+    // ── 6. Transparent hit layer: covers the whole button and receives pointer events ──
     // Use a transparent circle instead of binding events on the base directly, to avoid pass-through when clicking the visual elements
     const hit = document.createElementNS(this.svgNS, 'circle');
     hit.setAttribute('cx', cxIcon);
     hit.setAttribute('cy', cyIcon);
     hit.setAttribute('r', SIZE / 2);
     hit.setAttribute('fill', 'transparent');                 // Fully transparent
+    hit.style.cursor = 'pointer';
+    this.todayBtnGroup.appendChild(hit);
+
+    // ── 7. Interaction states: hover tint, pressed tint + sink + shortened shadow ──
     const self = this;
+    const hoverColor = hexToRgba(this.options.selectedColor, 0.07);
+    const pressColor = hexToRgba(this.options.selectedColor, 0.18);
+    let hovering = false;
+    const setPressed = function (on) {
+      feedback.setAttribute('fill', on ? pressColor : (hovering ? hoverColor : 'transparent'));
+      visual.setAttribute('transform', on ? 'translate(1,1)' : 'translate(0,0)');
+      shadow.setAttribute('cx', cxIcon + SHADOW_X - (on ? 1 : 0));
+      shadow.setAttribute('cy', cyIcon + SHADOW_Y - (on ? 1 : 0));
+    };
+    hit.addEventListener('mouseenter', function () {
+      hovering = true;
+      feedback.setAttribute('fill', hoverColor);
+    });
+    hit.addEventListener('mouseleave', function () {
+      hovering = false;
+      setPressed(false);
+    });
+    hit.addEventListener('mousedown', function (e) {
+      e.stopPropagation();
+      setPressed(true);
+    });
+    hit.addEventListener('mouseup', function () { setPressed(false); });
+    hit.addEventListener('touchstart', function () { setPressed(true); }, { passive: true });
+    hit.addEventListener('touchend', function () { setPressed(false); });
+    hit.addEventListener('touchcancel', function () { setPressed(false); });
     hit.addEventListener('click', function (e) {
       e.stopPropagation();   // Stop propagation to avoid triggering calendar click logic
       self._goToToday();     // Navigate to today's date row
     });
-    this.todayBtnGroup.appendChild(hit);
+
+    // ── Spring slide-in: enters from the edge today went off, then bounces twice ──
+    const group = this.todayBtnGroup;
+    group.style.transformOrigin = cxIcon + 'px ' + cyIcon + 'px';
+    const s = mode === 'up' ? -1 : 1;
+    this._todayBtnAnim = group.animate([
+      { transform: 'translateY(' + (s * 34) + 'px) scale(0.72)', opacity: 0, offset: 0 },
+      { transform: 'translateY(0px) scale(1.12)', opacity: 1, offset: 0.42 },
+      { transform: 'translateY(' + (s * -7) + 'px) scale(0.97)', offset: 0.6 },
+      { transform: 'translateY(' + (s * 3) + 'px) scale(1.03)', offset: 0.77 },
+      { transform: 'translateY(' + (s * -2) + 'px) scale(0.995)', offset: 0.9 },
+      { transform: 'translateY(0px) scale(1)', offset: 1 },
+    ], {
+      duration: 680,
+      delay: DIM.TODAY_BTN.SHOW_DELAY,
+      easing: 'ease-out',
+      fill: 'both',
+    });
   }
 
   // ════════════════════════════════════════════════════════════════
@@ -1041,6 +1155,7 @@ class SvgRenderer {
   /** @private */
   _applyScrollTransform() {
     this.calendarArea.setScroll(this._translateY);
+    this._updateTodayBtn();
   }
 
   /** @private */
@@ -1069,6 +1184,7 @@ class SvgRenderer {
       if (Math.abs(diff) < 0.5) {
         self._translateY = self._wheelTargetY;
         self.renderCalendar();
+        self._updateTodayBtn();
         self._wheelAnimId = null;
         self._setHoverDisabled(false);
         return;

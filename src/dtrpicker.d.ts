@@ -95,6 +95,12 @@ export interface PickerOptions {
   textColorWeekendTitle?: string;
   /** Today bar color */
   todayBarColor?: string;
+  /** Shadow color of the back-to-today button */
+  todayBtnShadow?: string;
+  /** Fill color of the back-to-today button base */
+  todayBtnFill?: string;
+  /** Stroke color of the back-to-today button base */
+  todayBtnStroke?: string;
 }
 
 /* ================================================================

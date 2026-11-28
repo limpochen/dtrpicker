@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.5] - 2026-11-28
+
+### Changed
+
+- The "back to today" button now appears only when today is scrolled out of view, sliding in from the side today went off with a springy bounce.
+- The button now responds to hovering and pressing, and fades away once today is visible again.
+- The button's background, outline and shadow now follow the selected color scheme, so they stay visible on dark themes.
+
+### Maintenance
+
+- Unified the project version to 2.2.5.
+
 ## [2.2.4] - 2026-11-28
 
 ### Changed

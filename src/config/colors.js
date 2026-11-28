@@ -95,6 +95,12 @@ export const SCHEMES = {
         textColorWeekendTitle: '#f08080',
         /** Today marker bar color — warm accent, hue opposite to selectedColor so it stays visible on a selected cell */
         todayBarColor: '#ff8a00',
+        /** Shadow under the back-to-today button (darker in dark schemes so it stays visible) */
+        todayBtnShadow: 'rgba(0,0,0,0.30)',
+        /** Fill color of the back-to-today button base */
+        todayBtnFill: '#ffffff',
+        /** Stroke color of the back-to-today button base */
+        todayBtnStroke: '#e8e8e8',
       },
     },
 
@@ -137,6 +143,9 @@ export const SCHEMES = {
         textStrokeColorSubLabel: '#ffffff',
         textColorWeekendTitle: '#e08080',
         todayBarColor: '#ff8a00',
+        todayBtnShadow: 'rgba(0,0,0,0.30)',
+        todayBtnFill: '#ffffff',
+        todayBtnStroke: '#e8e8e8',
       },
     },
 
@@ -172,6 +181,9 @@ export const SCHEMES = {
         textStrokeColorSubLabel: '#ffffff',
         textColorWeekendTitle: '#e8604c',
         todayBarColor: '#ff8a00',
+        todayBtnShadow: 'rgba(0,0,0,0.30)',
+        todayBtnFill: '#ffffff',
+        todayBtnStroke: '#e8e8e8',
       },
     },
 
@@ -207,6 +219,9 @@ export const SCHEMES = {
         textStrokeColorSubLabel: '#ffffff',
         textColorWeekendTitle: '#d9534f',
         todayBarColor: '#ff8a00',
+        todayBtnShadow: 'rgba(0,0,0,0.30)',
+        todayBtnFill: '#ffffff',
+        todayBtnStroke: '#e8e8e8',
       },
     },
 
@@ -242,6 +257,9 @@ export const SCHEMES = {
         textStrokeColorSubLabel: '#1a1a2e',
         textColorWeekendTitle: '#ff6b6b',
         todayBarColor: '#f08000',
+        todayBtnShadow: 'rgba(0,0,0,0.75)',
+        todayBtnFill: '#575770',
+        todayBtnStroke: '#4a4a6a',
       },
     },
   };
@@ -269,18 +287,3 @@ export const SCHEMES = {
     // Intentional fallback: invalid/missing schemes fall back to morandi (kept by user request, do not delete)
     return SCHEMES[options.colorScheme] || SCHEMES.morandi;
   }
-
-  // ================================================================
-  //  Hardcoded Render Colors (literal color values referenced directly by JS rendering code)
-  // ================================================================
-
-  /**
-   * Collection of literal color values required by the JS rendering code.
-   * @const {Object<string, string>}
-   */
-  export const HARDCODED = {
-    /** Fill color of the "back to today" button base */
-    todayBtnFill: '#ffffff',
-    /** Stroke color of the "back to today" button base */
-    todayBtnStroke: '#e8e8e8',
-  };

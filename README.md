@@ -148,6 +148,9 @@ Color options:
 | `textStrokeColor` | `'#ffffff'` | Outline color of day text (shared by weekday and weekend text) |
 | `selectedTextStrokeColor` | `'#262626'` | Outline color of selected day text |
 | `todayBarColor` | `'#8c00ff'` | Today marker bar color |
+| `todayBtnShadow` | `'rgba(0,0,0,0.30)'` | Shadow color of the back-to-today button |
+| `todayBtnFill` | `'#ffffff'` | Fill color of the back-to-today button base |
+| `todayBtnStroke` | `'#e8e8e8'` | Stroke color of the back-to-today button base |
 
 ### ValueObject (value object format)
 

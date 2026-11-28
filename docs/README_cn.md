@@ -141,6 +141,9 @@ const picker = new dtrPicker(trigger, options);
 | `textStrokeColor` | `'#ffffff'` | 日期文字描边颜色（平日与周末共用） |
 | `selectedTextStrokeColor` | `'#262626'` | 选中日期文字描边颜色 |
 | `todayBarColor` | `'#8c00ff'` | 今日标记条颜色 |
+| `todayBtnShadow` | `'rgba(0,0,0,0.30)'` | 回到今日按钮的阴影颜色 |
+| `todayBtnFill` | `'#ffffff'` | 回到今日按钮的底色 |
+| `todayBtnStroke` | `'#e8e8e8'` | 回到今日按钮的描边颜色 |
 
 ### ValueObject（值对象格式）
 
