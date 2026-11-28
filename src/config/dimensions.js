@@ -38,6 +38,8 @@ export const DIM = {
   VISIBLE_DATE_ROWS: 8,
   /** Number of buffer rows above and below (for virtual scrolling) */
   BUFFER_ROWS: 12,
+  /** Outline width of rendered text, in px */
+  TEXT_STROKE_WIDTH: 1,
 
   // ══════════════════════════════════════════════════════════════
   //  Back-to-Today Button Constants

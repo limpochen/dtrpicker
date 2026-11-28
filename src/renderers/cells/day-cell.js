@@ -4,6 +4,13 @@
  * @extends Cell
  */
 import Cell from './cell.js';
+import { DIM } from '../../config/dimensions.js';
+
+/** Today bar top offset, as a ratio of the cell height (0.6 = 60%). */
+const TODAY_BAR_TOP_RATIO = 0.6;
+
+/** Today bar width, as a ratio of the cell width (0.8 = 80%). */
+const TODAY_BAR_WIDTH_RATIO = 0.8;
 
 class DayCell extends Cell {
   /**
@@ -64,10 +71,13 @@ class DayCell extends Cell {
     });
   }
 
-  /** Draw the today bar at the top. */
+  /** Draw the today bar below the day number, centered horizontally. */
   _drawTodayBar() {
     if (!this.isToday) return;
-    this._createRect(this.x, this.y, this.w, this.picker.options.todayBarHeight, {
+    const barW = this.w * TODAY_BAR_WIDTH_RATIO;
+    const barX = this.x + (this.w - barW) / 2;
+    const barY = this.y + this.h * TODAY_BAR_TOP_RATIO;
+    this._createRect(barX, barY, barW, this.picker.options.todayBarHeight, {
       fill: this.picker.options.todayBarColor,
       'class': 'dtrpicker-today-cell',
     });
@@ -77,12 +87,18 @@ class DayCell extends Cell {
   _drawText() {
     const attrs = {
       fill: this.textColor,
+      stroke: this.role
+        ? this.picker.options.selectedTextStrokeColor
+        : this.picker.options.textStrokeColor,
+      'stroke-width': DIM.TEXT_STROKE_WIDTH,
       'font-size': this.textSize,
       'font-weight': this.textWeight,
       'class': 'dtrpicker-day-text',
       'data-date': this.dateStr,
     };
     const text = this._createText(this.x + this.w / 2, this.y + this.h / 2, this.dayNum, attrs);
+    // Draw the stroke first so the glyph interior stays crisp.
+    text.setAttribute('paint-order', 'stroke');
     text.style.pointerEvents = 'none';
   }
 

@@ -142,8 +142,11 @@ Color options:
 | `textColor` | `'#262626'` | Primary text color |
 | `textColorDisabled` | `'#d9d9d9'` | Disabled date text color |
 | `textColorSubLabel` | `'#595959'` | Secondary label color |
+| `textStrokeColorSubLabel` | `'#ffffff'` | Outline color of secondary labels |
 | `textColorWeekend` | `'#f04040'` | Weekend date text color |
 | `textColorWeekendTitle` | `'#f08080'` | Weekend header text color |
+| `textStrokeColor` | `'#ffffff'` | Outline color of day text (shared by weekday and weekend text) |
+| `selectedTextStrokeColor` | `'#262626'` | Outline color of selected day text |
 | `todayBarColor` | `'#8c00ff'` | Today marker bar color |
 
 ### ValueObject (value object format)

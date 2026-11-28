@@ -81,10 +81,16 @@ export interface PickerOptions {
   textColorDisabled?: string;
   /** Weekend text color */
   textColorWeekend?: string;
+  /** Outline color of day text (shared by weekday and weekend text) */
+  textStrokeColor?: string;
   /** Selected text color */
   selectedTextColor?: string;
+  /** Outline color of selected day text */
+  selectedTextStrokeColor?: string;
   /** Secondary label color */
   textColorSubLabel?: string;
+  /** Outline color of secondary labels */
+  textStrokeColorSubLabel?: string;
   /** Weekend header color */
   textColorWeekendTitle?: string;
   /** Today bar color */

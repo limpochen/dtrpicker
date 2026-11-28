@@ -13,6 +13,7 @@
  */
 import Cell from './cell.js';
 import { hexToRgba } from '../../utils/color.js';
+import { DIM } from '../../config/dimensions.js';
 
 class TimeCell extends Cell {
   /**
@@ -139,6 +140,9 @@ class TimeCell extends Cell {
       text.setAttribute('dominant-baseline', 'middle');
       text.setAttribute('dy', '1.5');
       text.setAttribute('fill', isCurrent ? opt.selectedTextColor : opt.textColor);
+      text.setAttribute('stroke', isCurrent ? opt.selectedTextStrokeColor : opt.textStrokeColor);
+      text.setAttribute('stroke-width', String(DIM.TEXT_STROKE_WIDTH));
+      text.setAttribute('paint-order', 'stroke');
       text.setAttribute('font-size', '13');
       text.setAttribute('font-weight', isCurrent ? '700' : '500');
       text.setAttribute('data-time-type', this.subType);
@@ -202,6 +206,7 @@ class TimeCell extends Cell {
       // Text — only update content, color, and font weight
       row.text.textContent = String(val).padStart(2, '0');
       row.text.setAttribute('fill', isCurrent ? opt.selectedTextColor : opt.textColor);
+      row.text.setAttribute('stroke', isCurrent ? opt.selectedTextStrokeColor : opt.textStrokeColor);
       row.text.setAttribute('font-weight', isCurrent ? '700' : '500');
       row.text.setAttribute('data-time-val', String(val));
 

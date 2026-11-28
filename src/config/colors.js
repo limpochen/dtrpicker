@@ -70,7 +70,7 @@ export const SCHEMES = {
        */
       defaults: {
         /** Selected/highlight color — selected cells, today marker, time wheel highlight, target icon, etc. */
-        selectedColor: '#2f54eb',
+        selectedColor: '#5577ff',
         /** SVG background color — the 1px gap reveals grid lines (not an independent line color) */
         gridColor: '#d0d0d0',
         /** Cell/sidebar background color */
@@ -81,14 +81,20 @@ export const SCHEMES = {
         textColorDisabled: '#d9d9d9',
         /** Weekend date text color (reserved for now, not enabled) */
         textColorWeekend: '#f04040',
+        /** Outline color of day text (brightness opposite to textColor; shared by weekday and weekend text) */
+        textStrokeColor: '#ffffff',
         /** Selected/highlight text color (overlaid on selectedColor) */
         selectedTextColor: '#ffffff',
+        /** Outline color of selected day text (brightness opposite to selectedTextColor) */
+        selectedTextStrokeColor: '#262626',
         /** Secondary label color (weekday titles, sidebar months, sidebar years) */
         textColorSubLabel: '#595959',
+        /** Outline color of secondary labels (brightness opposite to textColorSubLabel) */
+        textStrokeColorSubLabel: '#ffffff',
         /** Weekend header text color */
         textColorWeekendTitle: '#f08080',
-        /** Today marker bar color */
-        todayBarColor: '#8c00ff',
+        /** Today marker bar color — warm accent, hue opposite to selectedColor so it stays visible on a selected cell */
+        todayBarColor: '#ff8a00',
       },
     },
 
@@ -124,10 +130,13 @@ export const SCHEMES = {
         textColor: '#262626',
         textColorDisabled: '#d9d9d9',
         textColorWeekend: '#e08080',
+        textStrokeColor: '#ffffff',
         selectedTextColor: '#ffffff',
+        selectedTextStrokeColor: '#262626',
         textColorSubLabel: '#595959',
+        textStrokeColorSubLabel: '#ffffff',
         textColorWeekendTitle: '#e08080',
-        todayBarColor: '#8429c0',
+        todayBarColor: '#ff8a00',
       },
     },
 
@@ -156,10 +165,13 @@ export const SCHEMES = {
         textColor: '#1a2a3a',
         textColorDisabled: '#d0d7de',
         textColorWeekend: '#e8604c',
+        textStrokeColor: '#ffffff',
         selectedTextColor: '#ffffff',
+        selectedTextStrokeColor: '#1a2a3a',
         textColorSubLabel: '#5a6a7a',
+        textStrokeColorSubLabel: '#ffffff',
         textColorWeekendTitle: '#e8604c',
-        todayBarColor: '#0d7377',
+        todayBarColor: '#ff8a00',
       },
     },
 
@@ -188,10 +200,13 @@ export const SCHEMES = {
         textColor: '#1a2e1a',
         textColorDisabled: '#d0d8d0',
         textColorWeekend: '#d9534f',
+        textStrokeColor: '#ffffff',
         selectedTextColor: '#ffffff',
+        selectedTextStrokeColor: '#1a2e1a',
         textColorSubLabel: '#4a6a4a',
+        textStrokeColorSubLabel: '#ffffff',
         textColorWeekendTitle: '#d9534f',
-        todayBarColor: '#1b5e20',
+        todayBarColor: '#ff8a00',
       },
     },
 
@@ -214,16 +229,19 @@ export const SCHEMES = {
       ],
 
       defaults: {
-        selectedColor: '#ffd700',
+        selectedColor: '#008aff',
         gridColor: '#2a2a3e',
         cellColor: '#222238',
         textColor: '#e0e0e8',
         textColorDisabled: '#3a3a4e',
         textColorWeekend: '#ff6b6b',
+        textStrokeColor: '#1a1a2e',
         selectedTextColor: '#1a1a2e',
+        selectedTextStrokeColor: '#e0e0e8',
         textColorSubLabel: '#a0a0b8',
+        textStrokeColorSubLabel: '#1a1a2e',
         textColorWeekendTitle: '#ff6b6b',
-        todayBarColor: '#ffd700',
+        todayBarColor: '#ff8a00',
       },
     },
   };

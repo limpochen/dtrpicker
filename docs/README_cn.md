@@ -135,8 +135,11 @@ const picker = new dtrPicker(trigger, options);
 | `textColor` | `'#262626'` | 主文字颜色 |
 | `textColorDisabled` | `'#d9d9d9'` | 禁用日期文字颜色 |
 | `textColorSubLabel` | `'#595959'` | 次级标签颜色 |
+| `textStrokeColorSubLabel` | `'#ffffff'` | 次级标签描边颜色 |
 | `textColorWeekend` | `'#f04040'` | 周末日期文字颜色 |
 | `textColorWeekendTitle` | `'#f08080'` | 周末表头文字颜色 |
+| `textStrokeColor` | `'#ffffff'` | 日期文字描边颜色（平日与周末共用） |
+| `selectedTextStrokeColor` | `'#262626'` | 选中日期文字描边颜色 |
 | `todayBarColor` | `'#8c00ff'` | 今日标记条颜色 |
 
 ### ValueObject（值对象格式）

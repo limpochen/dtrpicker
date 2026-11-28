@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.2.4] - 2026-11-28
+
+### Changed
+
+- The today marker now sits inside the date cell, narrower and lower, so it is no longer mistaken for the border of the cell above it.
+
+### Maintenance
+
+- Unified the project version to 2.2.4.
+
 ## [2.2.3] - 2026-11-23
 
 ### Changed

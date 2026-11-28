@@ -68,6 +68,8 @@ class TimeWheel {
         selectedColor: this.selectedColor,
         textColor: this.textColor,
         selectedTextColor: this.selectedTextColor,
+        textStrokeColor: this.options.textStrokeColor,
+        selectedTextStrokeColor: this.options.selectedTextStrokeColor,
         getTimeCell: (type) => this._timeCells ? this._timeCells[type] : null,
         getBgColor: (type) => this._colBgColors[type] || null,
       });
@@ -303,6 +305,7 @@ class TimeWheel {
         e.target.style.fill = self.selectedColor;
         if (e.target._timeText) {
           e.target._timeText.setAttribute('fill', self.selectedTextColor);
+          e.target._timeText.setAttribute('stroke', self.options.selectedTextStrokeColor);
         }
       }
     };

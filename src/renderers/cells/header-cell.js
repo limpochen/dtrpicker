@@ -4,6 +4,7 @@
  * @extends Cell
  */
 import Cell from './cell.js';
+import { DIM } from '../../config/dimensions.js';
 
 class HeaderCell extends Cell {
   constructor(cfg) {
@@ -23,6 +24,9 @@ class HeaderCell extends Cell {
     super.render();
     this._createText(this.x + this.w / 2, this.y + this.h / 2, this.label, {
       fill: this.textColor,
+      stroke: this.picker.options.textStrokeColorSubLabel,
+      'stroke-width': DIM.TEXT_STROKE_WIDTH,
+      'paint-order': 'stroke',
       'font-size': this.textSize,
       'font-weight': this.textWeight,
     });

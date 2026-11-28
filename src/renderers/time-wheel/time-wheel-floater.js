@@ -8,6 +8,7 @@
  * @file       Time wheel magnifier floater
  * @license    MIT
  */
+import { DIM } from '../../config/dimensions.js';
 
 class TimeWheelFloater {
   /**
@@ -18,6 +19,8 @@ class TimeWheelFloater {
    * @param {string} cfg.todayBarColor
    * @param {string} cfg.textColor
    * @param {string} cfg.selectedTextColor
+   * @param {string} cfg.textStrokeColor
+   * @param {string} cfg.selectedTextStrokeColor
    * @param {Function} cfg.getTimeCell - (type) => TimeCell|null
    * @param {Function} cfg.getBgColor - (type) => string|null
    */
@@ -28,6 +31,8 @@ class TimeWheelFloater {
     this.todayBarColor = cfg.todayBarColor;
     this.textColor = cfg.textColor;
     this.selectedTextColor = cfg.selectedTextColor;
+    this.textStrokeColor = cfg.textStrokeColor;
+    this.selectedTextStrokeColor = cfg.selectedTextStrokeColor;
     this.getTimeCell = cfg.getTimeCell;
     this.getBgColor = cfg.getBgColor;
     this._group = null;
@@ -127,6 +132,7 @@ class TimeWheelFloater {
       if (textNode) {
         textNode.textContent = text;
         textNode.setAttribute('fill', isCurrent ? this.selectedTextColor : this.textColor);
+        textNode.setAttribute('stroke', isCurrent ? this.selectedTextStrokeColor : this.textStrokeColor);
       }
     }
   }
@@ -180,6 +186,7 @@ class TimeWheelFloater {
         target, W / 2, y + lh / 2,
         String(val).padStart(2, '0'),
         isCurrent ? selTxtColor : txtColor,
+        isCurrent ? this.selectedTextStrokeColor : this.textStrokeColor,
         isCurrent ? fs + 2 : fs,
         isCurrent ? this._fontWeightCurrent : this._fontWeight,
       );
@@ -188,7 +195,7 @@ class TimeWheelFloater {
   }
 
   /** @private */
-  _createMagnifierText(target, x, y, text, color, fontSize, fontWeight) {
+  _createMagnifierText(target, x, y, text, color, strokeColor, fontSize, fontWeight) {
     const t = document.createElementNS(this.svgNS, 'text');
     t.setAttribute('x', x);
     t.setAttribute('y', y);
@@ -196,6 +203,9 @@ class TimeWheelFloater {
     t.setAttribute('dominant-baseline', 'middle');
     t.setAttribute('dy', '1.5');
     t.setAttribute('fill', color);
+    t.setAttribute('stroke', strokeColor);
+    t.setAttribute('stroke-width', String(DIM.TEXT_STROKE_WIDTH));
+    t.setAttribute('paint-order', 'stroke');
     t.setAttribute('font-size', String(fontSize));
     t.setAttribute('font-weight', fontWeight || '700');
     t.textContent = text;
