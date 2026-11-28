@@ -229,7 +229,7 @@ export const SCHEMES = {
       ],
 
       defaults: {
-        selectedColor: '#008aff',
+        selectedColor: '#0080c0',
         gridColor: '#2a2a3e',
         cellColor: '#222238',
         textColor: '#e0e0e8',
@@ -241,7 +241,7 @@ export const SCHEMES = {
         textColorSubLabel: '#a0a0b8',
         textStrokeColorSubLabel: '#1a1a2e',
         textColorWeekendTitle: '#ff6b6b',
-        todayBarColor: '#ff8a00',
+        todayBarColor: '#f08000',
       },
     },
   };
